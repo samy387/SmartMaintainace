@@ -1,0 +1,500 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base reset & font ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ─── CSS Custom Properties (Dark Mode = Default) ─── */
+:root {
+  --bg-primary: #020617;
+  --bg-secondary: #0d1117;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(139, 92, 246, 0.35);
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --sidebar-bg: linear-gradient(180deg, rgba(15, 10, 40, 0.98) 0%, rgba(8, 5, 25, 0.99) 100%);
+  --sidebar-border: rgba(139, 92, 246, 0.2);
+  --scrollbar-thumb: rgba(139, 92, 246, 0.3);
+  --scrollbar-hover: rgba(139, 92, 246, 0.5);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-heavy: 0 32px 80px rgba(0, 0, 0, 0.5);
+  --medical-success: #10b981;
+  --medical-warning: #f59e0b;
+  --medical-danger: #ef4444;
+  --medical-info: #0ea5e9;
+}
+
+/* ─── Light Mode Overrides ─── */
+body.light {
+  --bg-primary: #f8fafc;
+  /* Slate 50 */
+  --bg-secondary: #f1f5f9;
+  /* Slate 100 */
+  --bg-card: #ffffff;
+  --bg-card-hover: #ffffff;
+  --border-color: #e2e8f0;
+  /* Slate 200 */
+  --border-hover: #6366f1;
+  /* Indigo 500 */
+  --text-primary: #0f172a;
+  /* Slate 900 */
+  --text-secondary: #475569;
+  /* Slate 600 */
+  --text-muted: #64748b;
+  /* Slate 500 */
+  --sidebar-bg: #0f172a;
+  /* Keep sidebar dark for professional anchoring */
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --scrollbar-thumb: #94a3b8;
+  --scrollbar-hover: #64748b;
+  --input-bg: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: #e2e8f0;
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-heavy: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.5s ease;
+  /* Mobile fixes */
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* ─── Alive Background: Dynamic Mesh for Light Mode ─── */
+body.light::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: 
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.10) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(167, 139, 250, 0.04) 0px, transparent 50%);
+  filter: blur(100px);
+  animation: mesh-drift 30s ease-in-out infinite alternate;
+}
+
+@keyframes mesh-drift {
+  0% { transform: scale(1) translate(0px, 0px); opacity: 0.6; }
+  50% { transform: scale(1.15) translate(30px, -20px); opacity: 0.9; }
+  100% { transform: scale(1) translate(-20px, 30px); opacity: 0.6; }
+}
+
+/* ─── Dark Mode Spotlight Background ─── */
+body:not(.light)::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at var(--mouse-x, 50vw) var(--mouse-y, 50vh), rgba(99, 102, 241, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at calc(100vw - var(--mouse-x, 50vw)) calc(100vh - var(--mouse-y, 50vh)), rgba(236, 72, 153, 0.08) 0%, transparent 45%);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  /* Mobile fixes */
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ─── Floating ambient blobs (dark only) ─── */
+body:not(.light)::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(ellipse at 15% 25%, rgba(79, 70, 229, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 75%, rgba(219, 39, 119, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 10%, rgba(14, 165, 233, 0.06) 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 10%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+    radial-gradient(ellipse at 20% 90%, rgba(245, 158, 11, 0.05) 0%, transparent 40%);
+  filter: blur(60px);
+  animation: ambient-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift {
+  0% {
+    opacity: 0.6;
+    transform: scale(1) translate(0, 0);
+  }
+
+  25% {
+    opacity: 0.8;
+    transform: scale(1.05) translate(8px, -6px);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: scale(0.97) translate(-5px, 10px);
+  }
+
+  75% {
+    opacity: 0.9;
+    transform: scale(1.03) translate(6px, 4px);
+  }
+
+  100% {
+    opacity: 0.6;
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+/* ─── Dot-grid tech overlay ─── */
+.tech-dots {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.light .tech-dots {
+  background-image: radial-gradient(rgba(100, 100, 150, 0.08) 1px, transparent 1px);
+}
+
+/* ─── Tactile & Distinctive Utilities ─── */
+body.light .text-indigo-highlight { color: #4338ca; font-weight: 800; } /* Blue-Purple (Indigo 700) */
+body.light .text-slate-high { color: #0f172a; font-weight: 700; } /* Slate 900 */
+
+/* Global background safety for Light mode cards (transparency fix) */
+body.light .bg-white\/5 { background: rgba(0,0,0,0.03); }
+body.light .border-white\/10 { border-color: rgba(0,0,0,0.1); }
+body.light .border-white\/5 { border-color: rgba(0,0,0,0.05); }
+
+.btn-shadow { 
+  box-shadow: 0 4px 14px -2px rgba(79, 70, 229, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.06); 
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-shadow:hover { 
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -5px rgba(79, 70, 229, 0.2), 0 8px 10px -6px rgba(79, 70, 229, 0.1); 
+}
+.btn-shadow:active { transform: translateY(0); scale: 0.98; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* ─── Mobile-specific fixes ─── */
+@media (max-width: 768px) {
+  .premium-card {
+    backdrop-filter: blur(12px) saturate(180%);
+  }
+  
+  .glass {
+    backdrop-filter: blur(12px) saturate(180%);
+  }
+  
+  body {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* ─── Glassmorphism utility ─── */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+}
+
+/* ─── Gradient text ─── */
+.gradient-text {
+  background: linear-gradient(135deg, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ─── Premium card (Extreme Glassmorphism) ─── */
+.premium-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--shadow-card);
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.premium-card:hover::before {
+  left: 100%;
+}
+
+.premium-card:hover {
+  background: var(--bg-card-hover);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(139, 92, 246, 0.15);
+  transform: translateY(-4px) scale(1.01);
+  border-color: var(--border-hover);
+}
+
+/* ─── Neon Glow Text ─── */
+.neon-text-purple {
+  text-shadow: 0 0 10px rgba(167, 139, 250, 0.5), 0 0 20px rgba(167, 139, 250, 0.2);
+}
+
+.neon-text-red {
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.5), 0 0 20px rgba(239, 68, 68, 0.2);
+}
+
+.neon-border {
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+}
+
+/* ─── Critical Shake ─── */
+@keyframes shake-extreme {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+  20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+.critical-pulse {
+  animation: shake-extreme 2s ease-in-out infinite, pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* ─── Glowing button ─── */
+.glow-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-btn::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.6), rgba(236, 72, 153, 0.4));
+  filter: blur(12px);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.glow-btn:hover::after {
+  opacity: 1;
+}
+
+/* ─── Floating animation ─── */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ─── Status pulse ─── */
+@keyframes status-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* ─── Smooth page transitions ─── */
+.page-enter {
+  animation: fadeSlideUp 0.3s ease both;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Input focus ring ─── */
+input:focus,
+select:focus {
+  outline: none;
+}
+
+/* ─── RTL support ─── */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .sidebar-accent {
+  right: 0;
+  left: auto;
+  border-radius: 3px 0 0 3px;
+}
+
+/* ─── Light mode general overrides ─── */
+body.light .text-slate-400 {
+  color: #475569;
+}
+
+body.light .text-slate-500 {
+  color: #64748b;
+}
+
+body.light .text-slate-600 {
+  color: #64748b;
+}
+
+body.light .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light .bg-slate-800 {
+  background: rgba(255, 255, 255, 0.8) !important;
+}
+
+body.light .bg-slate-700\/50 {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light .text-secondary { color: #334155; } /* Slate 800 */
+body.light .text-muted { color: #64748b; } /* Slate 500 */
+body.light .text-white { color: #0f172a !important; } /* Force dark text in light mode for labels */
+
+body.light .premium-card {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(139, 92, 246, 0.2);
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.08);
+}
+
+body.light .tech-ticker-text {
+  color: #475569;
+}
+
+/* Theme transition */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+}
+
+/* Ticker Animation for Header */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.no-theme-transition {
+  transition: none !important;
+}
+
+/* ─── Medical Clinical Animations ─── */
+@keyframes heart-pulse {
+  0% { transform: scale(1); opacity: 1; }
+  15% { transform: scale(1.15); opacity: 0.8; }
+  30% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(1.15); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.medical-heart-pulse {
+  animation: heart-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes scanner {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+.clinical-scanner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--medical-info), transparent);
+  animation: scanner 3s linear infinite;
+  box-shadow: 0 0 15px var(--medical-info);
+  pointer-events: none;
+}
